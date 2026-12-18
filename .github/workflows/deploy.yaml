@@ -16,10 +16,10 @@ jobs:
           # Jarvis crea su propio directorio dentro de la ruta asignada sin requerir sudo
           mkdir -p /var/www/intranet/nginx-base
           
-      - name: Sincronizar archivo docker-compose.yml
+      - name: Sincronizar archivo compose.yml
         run: |
-          # Sincroniza el docker-compose.yml del repositorio a la carpeta definitiva
-          cp docker-compose.yml /var/www/intranet/nginx-base/
+          # Sincroniza el compose.yml del repositorio a la carpeta definitiva
+          cp compose.yml /var/www/intranet/nginx-base/
 
       - name: Levantar Infraestructura Nginx con Docker Compose
         working-directory: /var/www/intranet/nginx-base
