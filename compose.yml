@@ -11,3 +11,11 @@ services:
       - ./data:/data
       - ./letsencrypt:/etc/letsencrypt
       - /var/www/intranet:/var/www/intranet:ro
+
+networks:
+  default:
+    ipam:
+      config:
+        # Subred fija: la API de Mi Despensa confía en CF-Connecting-IP solo si la conexión
+        # viene de esta subred (CLOUDFLARE_IP_RANGES=172.19.0.0/16). Si cambia, hay que actualizar esa variable.
+        - subnet: 172.19.0.0/16
